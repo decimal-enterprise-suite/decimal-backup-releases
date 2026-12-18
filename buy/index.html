@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decimal Backup — Харид</title>
+<link rel="icon" href="decimal-logo.svg">
+<style>
+  :root {
+    --navy: #0f2740; --navy-2: #143659; --blue: #2566aa; --blue-2: #3b8fd9;
+    --yellow: #f5b731; --bg: #f3f6fa; --card: #fff; --text: #1b2a3a; --muted: #5d6b7a;
+    --line: #dbe3ec; --ok: #1f8a4c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  header { background: var(--navy); color: #fff; }
+  .bar { max-width: 920px; margin: 0 auto; padding: 18px 20px; display: flex; align-items: center; gap: 14px; }
+  .bar img { width: 40px; height: 40px; }
+  .brand b { display: block; font-size: 20px; letter-spacing: .04em; }
+  .brand span { font-size: 12px; letter-spacing: .22em; color: #b9c8d9; text-transform: uppercase; }
+  .langs { margin-left: auto; display: flex; gap: 4px; }
+  .langs button { background: transparent; color: #cfdbe8; border: 1px solid #36557a; border-radius: 6px; padding: 4px 10px; cursor: pointer; font: inherit; font-size: 13px; }
+  .langs button.on { background: var(--yellow); border-color: var(--yellow); color: var(--navy); font-weight: 600; }
+  main { max-width: 920px; margin: 0 auto; padding: 24px 20px 60px; }
+  h1 { color: var(--navy); font-size: 26px; margin: 4px 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 22px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  h2 { font-size: 17px; margin: 0 0 14px; color: var(--navy); display: flex; align-items: center; gap: 10px; }
+  h2 i { font-style: normal; background: var(--navy); color: #fff; width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 14px; }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .plan { display: flex; flex-direction: column; justify-content: flex-start; border: 2px solid var(--line); border-radius: 10px; padding: 14px; cursor: pointer; background: #fff; text-align: left; font: inherit; color: inherit; }
+  .plan.on { border-color: var(--blue); box-shadow: 0 0 0 3px #e8f1fb; }
+  .plan b { font-size: 16px; color: var(--navy); }
+  .plan .price { font-size: 22px; font-weight: 700; color: var(--blue); margin: 6px 0 4px; }
+  .plan .price small { font-size: 13px; color: var(--muted); font-weight: 400; }
+  .plan ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
+  .terms { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .terms button { border: 1px solid var(--line); background: #fff; border-radius: 20px; padding: 6px 16px; cursor: pointer; font: inherit; }
+  .terms button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .terms s { color: #9aa7b5; margin-left: 4px; }
+  .total { margin-top: 14px; font-size: 16px; }
+  .total b { font-size: 22px; color: var(--navy); background: #fff6df; border: 1px solid var(--yellow); border-radius: 8px; padding: 2px 10px; }
+  .method { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; flex-wrap: wrap; }
+  .method .name { font-weight: 600; min-width: 150px; }
+  .method code { font-size: 17px; letter-spacing: .06em; background: var(--bg); padding: 3px 8px; border-radius: 6px; }
+  .method .holder { color: var(--muted); font-size: 13px; }
+  .copy { margin-left: auto; }
+  button.small { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 5px 12px; cursor: pointer; font: inherit; font-size: 13px; }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 0 0 4px; }
+  input { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .send { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .send a, .send button { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; border: 0; border-radius: 8px; padding: 11px 18px; font: inherit; font-weight: 600; cursor: pointer; color: #fff; }
+  .tg { background: #229ed9; } .wa { background: #25d366; } .em { background: var(--blue); } .cp { background: var(--navy-2); }
+  pre { white-space: pre-wrap; background: var(--bg); border: 1px dashed var(--line); border-radius: 8px; padding: 12px; font: 13px/1.5 ui-monospace, Consolas, monospace; margin: 12px 0 0; }
+  .note { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  .free { background: #eaf7ef; border-color: #b8e2c7; }
+  .warn { background: #fff6df; border: 1px solid var(--yellow); border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <img src="decimal-logo.svg" alt="">
+    <div class="brand"><b>DECIMAL BACKUP</b><span>Decimal Enterprise Suite</span></div>
+    <div class="langs" id="langs"></div>
+  </div>
+</header>
+<main>
+  <h1 data-t="title"></h1>
+  <p class="lead" data-t="lead"></p>
+
+  <section>
+    <h2><i>1</i><span data-t="s1"></span></h2>
+    <div class="plans" id="plans"></div>
+    <div class="terms" id="terms"></div>
+    <div class="total" id="total"></div>
+  </section>
+
+  <section id="freeBox" class="free hidden"><p data-t="free" style="margin:0"></p></section>
+
+  <div id="paid">
+    <section>
+      <h2><i>2</i><span data-t="s2"></span></h2>
+      <div id="methods"></div>
+      <p class="warn hidden" id="noMethods" data-t="noMethods"></p>
+    </section>
+
+    <section>
+      <h2><i>3</i><span data-t="s3"></span></h2>
+      <div class="grid">
+        <div><label for="name" data-t="name"></label><input id="name" autocomplete="name"></div>
+        <div><label for="phone" data-t="phone"></label><input id="phone" autocomplete="tel" placeholder="+992"></div>
+        <div><label for="mail" data-t="mail"></label><input id="mail" type="email" autocomplete="email"></div>
+      </div>
+      <div id="renewBox" class="hidden" style="margin-top:12px"><label for="key" data-t="key"></label><input id="key" placeholder="DBK-XXXXX-XXXXX-XXXXX-XXXXX"></div>
+    </section>
+
+    <section>
+      <h2><i>4</i><span data-t="s4"></span></h2>
+      <p style="margin:0" data-t="s4text"></p>
+      <div class="send">
+        <a class="tg hidden" id="sendTg" target="_blank" rel="noopener">Telegram</a>
+        <a class="wa hidden" id="sendWa" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="em hidden" id="sendEm">E-mail</a>
+        <button class="cp" id="copyMsg" type="button" data-t="copyMsg"></button>
+      </div>
+      <pre id="msg"></pre>
+      <p class="note" data-t="after"></p>
+    </section>
+  </div>
+</main>
+<footer>© <span id="year"></span> <span id="seller">Decimal Enterprise Suite</span></footer>
+
+<script>
+const T = {
+  tg: {
+    title: "Харидани Decimal Backup", lead: "Пардохт ба корт, калид ба шумо дар Telegram ё WhatsApp фиристода мешавад.",
+    s1: "Бастаро интихоб кунед", s2: "Пулро гузаронед", s3: "Маълумоти шумо", s4: "Расидро фиристед",
+    month: "1 моҳ", year: "1 сол", perMonth: "/ моҳ", total: "Барои пардохт:",
+    free: "Бастаи асосӣ ройгон аст: калид лозим нест. Барномаро насб кунед ва дар равзанаи бастаҳо «Ройгон истифода бурдан»-ро пахш кунед.",
+    noMethods: "Рақами корт ҳоло нест. Бо мо дар Telegram ё WhatsApp тамос гиред.",
+    account: "Рақам", holder: "Соҳиб", copy: "Нусха", copied: "Нусха шуд ✓",
+    name: "Ном ё номи ширкат", phone: "Телефон", mail: "E-mail (ихтиёрӣ)", key: "Калиди ҳозираи шумо (барои дароз кардан)",
+    s4text: "Баъд аз пардохт сурати расидро бо ин паём ба мо фиристед:",
+    copyMsg: "Нусхаи паём", after: "Мо пардохтро месанҷем ва калиди DBK-... -ро ба шумо мефиристем. Онро дар барнома ворид кунед: Иҷозатнома → Фаъолсозии иҷозатнома.",
+    hello: "Салом! Ман Decimal Backup харидам.", renewHello: "Салом! Ман литсензияи Decimal Backup-ро дароз кардам.",
+    mPlan: "Баста", mTerm: "Мӯҳлат", mSum: "Маблағ", mName: "Ном", mPhone: "Телефон", mMail: "E-mail", mKey: "Калид", mReceipt: "Расид дар сурат замима аст."
+  },
+  ru: {
+    title: "Купить Decimal Backup", lead: "Оплата на карту, ключ придёт вам в Telegram или WhatsApp.",
+    s1: "Выберите тариф", s2: "Переведите деньги", s3: "Ваши данные", s4: "Отправьте чек",
+    month: "1 месяц", year: "1 год", perMonth: "/ мес.", total: "К оплате:",
+    free: "Базовый тариф бесплатный: ключ не нужен. Установите программу и в окне тарифов нажмите «Пользоваться бесплатно».",
+    noMethods: "Реквизиты пока не указаны. Свяжитесь с нами в Telegram или WhatsApp.",
+    account: "Номер", holder: "Получатель", copy: "Копировать", copied: "Скопировано ✓",
+    name: "Имя или компания", phone: "Телефон", mail: "E-mail (необязательно)", key: "Ваш текущий ключ (для продления)",
+    s4text: "После оплаты отправьте нам фото чека с этим сообщением:",
+    copyMsg: "Копировать сообщение", after: "Мы проверим оплату и пришлём ключ DBK-... Введите его в программе: Лицензия → Активировать лицензию.",
+    hello: "Здравствуйте! Я купил(а) Decimal Backup.", renewHello: "Здравствуйте! Я продлил(а) лицензию Decimal Backup.",
+    mPlan: "Тариф", mTerm: "Срок", mSum: "Сумма", mName: "Имя", mPhone: "Телефон", mMail: "E-mail", mKey: "Ключ", mReceipt: "Чек на фото."
+  },
+  en: {
+    title: "Buy Decimal Backup", lead: "Pay by card transfer; your key is sent to you on Telegram or WhatsApp.",
+    s1: "Choose a plan", s2: "Transfer the money", s3: "Your details", s4: "Send the receipt",
+    month: "1 month", year: "1 year", perMonth: "/ month", total: "To pay:",
+    free: "Basic is free: no key needed. Install the app and press “Use for free” in the plans window.",
+    noMethods: "Payment details are not set yet. Contact us on Telegram or WhatsApp.",
+    account: "Number", holder: "Holder", copy: "Copy", copied: "Copied ✓",
+    name: "Name or company", phone: "Phone", mail: "E-mail (optional)", key: "Your current key (to renew)",
+    s4text: "After paying, send us a photo of the receipt with this message:",
+    copyMsg: "Copy message", after: "We check the payment and send you a DBK-... key. Enter it in the app: License → Activate license.",
+    hello: "Hello! I bought Decimal Backup.", renewHello: "Hello! I renewed my Decimal Backup licence.",
+    mPlan: "Plan", mTerm: "Term", mSum: "Amount", mName: "Name", mPhone: "Phone", mMail: "E-mail", mKey: "Key", mReceipt: "Receipt photo attached."
+  }
+};
+
+const q = new URLSearchParams(location.search);
+const state = {
+  lang: T[q.get("lang")] ? q.get("lang") : (navigator.language || "").startsWith("ru") ? "ru" : "tg",
+  plan: q.get("plan") || "professional",
+  term: q.get("term") || "month",
+  key: (q.get("key") || "").trim(),
+};
+let catalog = null, config = null;
+const $ = (id) => document.getElementById(id);
+const t = (k) => T[state.lang][k] ?? k;
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = (n) => `${n} ${catalog.currency === "TJS" ? { tg: "сомонӣ", ru: "сомони", en: "TJS" }[state.lang] : catalog.currency}`;
+
+function plan() { return catalog.plans.find((p) => p.id === state.plan) || catalog.plans[0]; }
+function term() { const p = plan(); return p.terms.find((x) => x.id === state.term) || p.terms[0]; }
+function termName(x) { return t(x.id) !== x.id ? t(x.id) : `${x.days} ${state.lang === "en" ? "days" : state.lang === "ru" ? "дн." : "рӯз"}`; }
+function isFree(p) { return p.terms.every((x) => !x.price); }
+
+function render() {
+  document.documentElement.lang = state.lang;
+  document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
+  $("langs").innerHTML = ["tg", "ru", "en"].map((l) => `<button data-l="${l}" class="${l === state.lang ? "on" : ""}">${l.toUpperCase()}</button>`).join("");
+
+  $("plans").innerHTML = catalog.plans.map((p) => {
+    const m = p.terms.find((x) => x.id === "month") || p.terms[0];
+    const price = isFree(p) ? `<div class="price">${state.lang === "en" ? "Free" : state.lang === "ru" ? "Бесплатно" : "Ройгон"}</div>`
+      : `<div class="price">${money(m.price)} <small>${m.id === "month" ? t("perMonth") : "/ " + termName(m)}</small></div>`;
+    const hl = (p.highlights?.[state.lang] || []).slice(0, 6).map((h) => `<li>${esc(h)}</li>`).join("");
+    return `<button class="plan ${p.id === plan().id ? "on" : ""}" data-p="${esc(p.id)}"><b>${esc(p.title?.[state.lang] || p.name)}</b>${price}<ul>${hl}</ul></button>`;
+  }).join("");
+
+  const p = plan(), x = term(), free = isFree(p);
+  state.plan = p.id; state.term = x.id;
+  $("terms").classList.toggle("hidden", free);
+  $("total").classList.toggle("hidden", free);
+  $("freeBox").classList.toggle("hidden", !free);
+  $("paid").classList.toggle("hidden", free);
+  $("terms").innerHTML = p.terms.map((y) => `<button data-term="${esc(y.id)}" class="${y.id === x.id ? "on" : ""}">${esc(termName(y))} — ${money(y.price)}${y.old_price ? `<s>${money(y.old_price)}</s>` : ""}</button>`).join("");
+  $("total").innerHTML = `${t("total")} <b>${money(x.price)}</b>`;
+
+  const methods = (config.methods || []).filter((m) => m.account);
+  $("noMethods").classList.toggle("hidden", methods.length > 0);
+  $("methods").innerHTML = methods.map((m, i) => `<div class="method"><span class="name">${esc(m.name)}</span><code>${esc(m.account)}</code>${m.holder ? `<span class="holder">${t("holder")}: ${esc(m.holder)}</span>` : ""}<button class="small copy" data-copy="${i}">${t("copy")}</button></div>`).join("");
+
+  $("renewBox").classList.toggle("hidden", !state.key);
+  if (state.key && !$("key").value) $("key").value = state.key;
+  $("seller").textContent = config.seller || "Decimal Enterprise Suite";
+  message();
+}
+
+function message() {
+  const p = plan(), x = term(), key = $("key").value.trim();
+  const lines = [
+    key ? t("renewHello") : t("hello"),
+    `${t("mPlan")}: ${p.title?.[state.lang] || p.name} (${p.id})`,
+    `${t("mTerm")}: ${termName(x)}`,
+    `${t("mSum")}: ${money(x.price)}`,
+  ];
+  if ($("name").value.trim()) lines.push(`${t("mName")}: ${$("name").value.trim()}`);
+  if ($("phone").value.trim()) lines.push(`${t("mPhone")}: ${$("phone").value.trim()}`);
+  if ($("mail").value.trim()) lines.push(`${t("mMail")}: ${$("mail").value.trim()}`);
+  if (key) lines.push(`${t("mKey")}: ${key}`);
+  lines.push(t("mReceipt"));
+  const text = lines.join("\n");
+  $("msg").textContent = text;
+  const enc = encodeURIComponent(text);
+  const tg = (config.telegram || "").replace(/^@/, "").replace(/^https?:\/\/t\.me\//, "");
+  const wa = (config.whatsapp || "").replace(/\D/g, "");
+  $("sendTg").classList.toggle("hidden", !tg);
+  $("sendTg").href = tg ? `https://t.me/${tg}?text=${enc}` : "#";
+  $("sendWa").classList.toggle("hidden", !wa);
+  $("sendWa").href = wa ? `https://wa.me/${wa}?text=${enc}` : "#";
+  $("sendEm").classList.toggle("hidden", !config.email);
+  $("sendEm").href = config.email ? `mailto:${config.email}?subject=${encodeURIComponent("Decimal Backup " + p.id + " " + x.id)}&body=${enc}` : "#";
+}
+
+async function copy(text, btn) {
+  try { await navigator.clipboard.writeText(text); } catch {
+    const a = document.createElement("textarea"); a.value = text; document.body.append(a); a.select(); document.execCommand("copy"); a.remove();
+  }
+  const old = btn.textContent; btn.textContent = t("copied"); setTimeout(() => (btn.textContent = old), 1500);
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.l) { state.lang = b.dataset.l; render(); }
+  else if (b.dataset.p) { state.plan = b.dataset.p; render(); }
+  else if (b.dataset.term) { state.term = b.dataset.term; render(); }
+  else if (b.dataset.copy !== undefined) copy(config.methods.filter((m) => m.account)[+b.dataset.copy].account, b);
+  else if (b.id === "copyMsg") copy($("msg").textContent, b);
+});
+["name", "phone", "mail", "key"].forEach((id) => $(id).addEventListener("input", message));
+$("year").textContent = new Date().getFullYear();
+
+Promise.all([fetch("plans.json").then((r) => r.json()), fetch("config.json").then((r) => r.json())])
+  .then(([c, cfg]) => { catalog = c; config = cfg; render(); })
+  .catch((e) => { document.querySelector("main").innerHTML = `<p class="warn">Error: ${esc(e.message)}</p>`; });
+</script>
+</body>
+</html>

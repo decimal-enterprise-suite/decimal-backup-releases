@@ -1,0 +1,76 @@
+{
+  "version": 3,
+  "currency": "TJS",
+  "purchase_url": "https://decimal-enterprise-suite.github.io/decimal-backup-releases/buy/?plan={plan}&term={term}&lang={lang}&key={key}",
+  "trial": { "days": 14, "plan": "enterprise" },
+  "offline_days": 14,
+  "plans": [
+    {
+      "id": "basic",
+      "name": "Decimal Backup Basic",
+      "level": 1,
+      "title": { "tg": "Бастаи асосӣ", "ru": "Базовый", "en": "Basic" },
+      "tagline": {
+        "tg": "Барои корбароне, ки имкониятҳои асосии нусхабардориро истифода мебаранд.",
+        "ru": "Для тех, кому нужно основное резервное копирование.",
+        "en": "For people who need the essentials of backup."
+      },
+      "features": ["backup", "restore", "reports"],
+      "highlights": {
+        "tg": ["Нусхабардории файлҳо ва ҷузвдонҳо", "Барқарорсозии маълумот", "Танзимоти асосии Backup", "Ҳисобот ва таърихи амалиётҳо"],
+        "ru": ["Копирование файлов и папок", "Восстановление данных", "Основные настройки копирования", "Отчёты и история операций"],
+        "en": ["Back up files and folders", "Restore your data", "Essential backup settings", "Reports and history"]
+      },
+      "devices": 1,
+      "terms": [
+        { "id": "month", "days": 30, "price": 0 },
+        { "id": "year", "days": 365, "price": 0 }
+      ]
+    },
+    {
+      "id": "professional",
+      "name": "Decimal Backup Professional",
+      "level": 2,
+      "recommended": true,
+      "title": { "tg": "Бастаи касбӣ", "ru": "Профессиональный", "en": "Professional" },
+      "tagline": {
+        "tg": "Барои мутахассисон ва корбароне, ки имкониятҳои пешрафтаро талаб мекунанд.",
+        "ru": "Для специалистов, которым нужны расширенные возможности.",
+        "en": "For professionals who need advanced backup."
+      },
+      "features": ["backup", "restore", "reports", "schedule", "encryption", "snapshots", "notifications"],
+      "highlights": {
+        "tg": ["Ҳамаи имкониятҳои Basic", "Нусхабардории автоматӣ аз рӯйи ҷадвал", "Рамзгузории пешрафтаи маълумот", "Идоракунии нусхаҳо: тоза кардан ва санҷиш", "Огоҳиномаҳои муфассал"],
+        "ru": ["Всё из Basic", "Автоматическое копирование по расписанию", "Расширенное шифрование", "Управление копиями: удаление и проверка", "Подробные уведомления"],
+        "en": ["Everything in Basic", "Automatic backups on a schedule", "Advanced encryption", "Manage backups: clean up and check", "Detailed notifications"]
+      },
+      "devices": 1,
+      "terms": [
+        { "id": "month", "days": 30, "price": 10 },
+        { "id": "year", "days": 365, "price": 100, "old_price": 120 }
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "Decimal Backup Enterprise",
+      "level": 3,
+      "title": { "tg": "Бастаи корпоративӣ", "ru": "Корпоративный", "en": "Enterprise" },
+      "tagline": {
+        "tg": "Барои ширкатҳо, ташкилотҳо ва муҳити кории касбӣ.",
+        "ru": "Для компаний и организаций.",
+        "en": "For companies and organisations."
+      },
+      "features": ["backup", "restore", "reports", "schedule", "encryption", "snapshots", "notifications", "cloud", "email", "databases", "enterprise"],
+      "highlights": {
+        "tg": ["Ҳамаи имкониятҳои Professional", "Нигоҳдорӣ дар абр (Google Drive, OneDrive, S3 ва ғ.)", "Ҳисобот тавассути почтаи электронӣ", "Нусхаи базаҳои маълумот, аз ҷумла 1С", "Танзимоти корпоративӣ, то 5 компютер"],
+        "ru": ["Всё из Professional", "Облака (Google Drive, OneDrive, S3 и др.)", "Отчёты по электронной почте", "Копии баз данных, включая 1С", "Корпоративные настройки, до 5 компьютеров"],
+        "en": ["Everything in Professional", "Cloud storage (Google Drive, OneDrive, S3, ...)", "E-mail reports", "Database backups, 1C included", "Enterprise settings, up to 5 computers"]
+      },
+      "devices": 5,
+      "terms": [
+        { "id": "month", "days": 30, "price": 20 },
+        { "id": "year", "days": 365, "price": 200, "old_price": 240 }
+      ]
+    }
+  ]
+}

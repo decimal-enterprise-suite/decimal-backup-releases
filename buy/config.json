@@ -1,0 +1,11 @@
+{
+  "_help": "Payment details shown on the purchase page. Edit on GitHub, then run Actions -> Publish purchase page. Leave a field empty to hide it.",
+  "seller": "Decimal Enterprise Suite",
+  "telegram": "@Excel_Sheets1",
+  "whatsapp": "+992555506604",
+  "email": "decimal.reports@gmail.com",
+  "methods": [
+    { "name": "Алиф (Alif)", "account": "+992 5555 066 04", "holder": "Тоҷиддини Х." },
+    { "name": "Душанбе Сити (DC)", "account": "+992 5555 066 04", "holder": "Тоҷиддини Х." }
+  ]
+}
